@@ -8,7 +8,7 @@
 # Run it on every platform (Linux x64, Linux arm64, Windows via build-cli.cmd, macOS), merge the SHA256SUMS lines, sign once.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-GRAAL17="${GRAAL17:-$HOME/.sdkman/candidates/java/17.0.9-graalce}"
+GRAAL17="${GRAAL17:-${GRAALVM_HOME:-$HOME/.sdkman/candidates/java/17.0.9-graalce}}"
 NATIVE=1; XMX=4g
 while [ $# -gt 0 ]; do case "$1" in --skip-native) NATIVE=0 ;; --xmx) shift; XMX="$1" ;; *) echo "unknown option $1"; exit 2 ;; esac; shift; done
 VER=$(sed -n 's/^    version = "\(.*\)"/\1/p' build.gradle.kts | head -1)
